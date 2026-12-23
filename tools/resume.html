@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Source of assets/jonah-cha-resume.pdf: Jonah's own résumé template (the Ops variant),
+<!-- Source of assets/jonah-cha-resume.pdf: Jonah's own résumé,
      rebuilt in HTML so it can be printed without the phone number. Print with
      tools/print_resume.sh. Cambria is a Windows font; elsewhere Caladea, which has the same widths, stands in.
      Never add a phone number: this file and the PDF are public. -->
@@ -26,74 +26,78 @@ ul { padding-left: 36pt; list-style: none; }
 li { position: relative; }
 li::before { content: "●"; position: absolute; left: -18pt; font-family: Arial, sans-serif; font-size: 9pt; }
 .sep { padding: 0 .35em; }
+i { font: 10pt "Times New Roman", "Liberation Serif", serif; }
 </style>
 </head>
 <body>
 <h1>Jonah Cha</h1>
-<p class="contact">jonah_cha@berkeley.edu | <a href="https://merc13.github.io/personal-website/">Personal website</a> | <a href="https://www.linkedin.com/in/jonah-cha-7610a12b8/">LinkedIn</a> | <a href="https://github.com/MERC13">GitHub</a></p>
+<p class="contact"><a href="mailto:jonah_cha@berkeley.edu">jonah_cha@berkeley.edu</a> | <a href="https://merc13.github.io/personal-website/">Personal website</a> | <a href="https://www.linkedin.com/in/jonah-cha-7610a12b8/">LinkedIn</a> | <a href="https://github.com/MERC13">GitHub</a></p>
 
 <h2>Education</h2>
 <p class="row"><span>University of California, Berkeley</span><span>Expected Grad: May 2028</span></p>
 <p class="stack">B.S. in Electrical Engineering and Computer Science | GPA: 4.00</p>
-<ul><li><b>Classes:</b> Computer Programs, Data Structures (A+), Discrete Math &amp; Probability Theory, Machine Learning (A+), Deep Learning, Computer Vision, Computer Architecture, Reinforcement Learning (Audit)</li></ul>
+<ul>
+  <li><b>Relevant coursework:</b> Computer Programs, Data Structures (A+), Discrete Math &amp; Probability Theory, Machine Learning (A+), Deep Learning, Computer Vision, Computer Architecture, Reinforcement Learning (Audit)</li>
+</ul>
 
 <h2>Relevant Experience</h2>
-<p class="row"><span>University of California, Berkeley <span class="sep">|</span> Researcher</span><span>Aug. 2026 - Present</span></p>
-<p class="stack">Python (PyTorch, HuggingFace), AWS, Trainium</p>
+<p class="row"><span>UC Berkeley <span class="sep">|</span> Researcher</span><span>Aug. 2026 - Present</span></p>
+<p class="stack">Python (PyTorch, Hugging Face), AWS Trainium</p>
 <ul>
-  <li>Building generalized foundation models for RNA encoding and embedding, especially for sequence-to-structure prediction</li>
-  <li>Designing novel transformer-based architectures and representation learning objectives, optimizing compute on Trainium</li>
+  <li>Building multi-sequence foundation models in PyTorch to embed RNA sequences and predict their 3D structure</li>
+  <li>Designing transformer architectures and representation learning objectives; optimizing compute on AWS Trainium</li>
 </ul>
-<p class="row"><span>University of California, San Francisco <span class="sep">|</span> Researcher x2</span><span>Jan. 2026 - Present</span></p>
-<p class="stack">Python (PyTorch, HuggingFace)</p>
+<p class="row"><span>UCSF <span class="sep">|</span> Researcher, two separate roles</span><span>Jan. 2026 - Present</span></p>
+<p class="stack">Python (PyTorch, Hugging Face)</p>
 <ul>
-  <li>First, designing diffusion transformer models for reconstructing videos from fMRI data, surpassing SOTA (&gt;<b>90%</b> accuracy)</li>
-  <li>Second, developing multimodal knowledge graphs for representing health records and aiding clinical radiologists</li>
-  <li>Implemented latent representation learning, large-scale post-training, and statistical evaluation and benchmarking</li>
+  <li>Training deep learning models that turn fMRI brain scans into images and video with pretrained diffusion models</li>
+  <li>Reached <b>0.955</b> in two-way identification, compared to baseline 0.5 and previous SOTA (~0.950)</li>
+  <li>Building data pipelines, computing embeddings, and running statistical evaluation across four public fMRI datasets</li>
+  <li>Developing multimodal knowledge graphs that represent health records to help clinical radiologists</li>
 </ul>
 <p class="row"><span>Mercor Intelligence <span class="sep">|</span> Machine Learning Engineer</span><span>Sept. 2025 - August 2026</span></p>
-<p class="stack">Python (PyTorch, scikit-learn, Pandas, Numpy, XGBoost, etc.), Microsoft Workspace</p>
+<p class="stack">Python (PyTorch, scikit-learn, pandas, NumPy, XGBoost, etc.), Microsoft Workspace</p>
 <ul>
-  <li>Working on state-of-the-art stealth projects for AI agent post-training, especially reinforcement learning for agents</li>
-  <li>Creating training examples using expertise in machine learning workflows, prompt engineering, and AI agent evaluation</li>
+  <li>Built training data and evaluations for reinforcement learning and post-training of AI agents (details under NDA)</li>
+  <li>Created training examples that draw on machine learning workflows, prompt engineering, and AI agent evaluation</li>
 </ul>
 <p class="row"><span>Berkeley Artificial Intelligence Research Lab <span class="sep">|</span> Researcher</span><span>Sept. 2025 - Dec. 2025</span></p>
-<p class="stack">Python, Git, Docker, Linux, HuggingFace, Various (C++, C, Java, etc.)</p>
+<p class="stack">Python, Bash, Docker, Linux, Git, Hugging Face, Various (C++, C, Java, etc.)</p>
 <ul>
-  <li>Developed CyberGym-E2E, an end-to-end benchmark for testing AI agent code patches in open-source codebases</li>
-  <li>Personally processed <b>~5 million</b> lines of code to be used by Anthropic and accepted to the <b>ICLR Agents Security Workshop</b></li>
+  <li>Co-authored CyberGym-E2E (<b>ICML 2026</b>), an end-to-end benchmark of AI agents on 920 real vulnerabilities</li>
+  <li>Prepared open-source C/C++ projects to run in Docker, debugged builds, and wrote Bash tests for security patches</li>
 </ul>
 <p class="row"><span>Stoa USA <span class="sep">|</span> Software Engineering Intern</span><span>June 2024 - August 2025</span></p>
-<p class="stack">PHP-Laravel, Node.js, MySQL, Git</p>
+<p class="stack">PHP (Laravel), JavaScript, HTML/CSS, MySQL, Git</p>
 <ul>
-  <li>Architected a national web platform, providing centralized access to resources for <b>100,000+</b> user entries.</li>
-  <li>Created a rankings page with automatic scraping and tabulation software to be used at <b>50+</b> tournaments per year.</li>
+  <li>Shipped user-facing full-stack features for StoaHub (stoahub.org), a national web platform with <b>100,000+ user entries</b></li>
+  <li>Built backend and frontend features for the rankings of <b>50+ tournaments</b> a year, including filters and a mobile layout</li>
+  <li>Shipped a CSV import with a name-matching algorithm to load tournament results into the MySQL database</li>
 </ul>
 <p class="row"><span>Uplevel Ops Legal Consulting <span class="sep">|</span> AI Consultant</span><span>May 2024 - August 2025</span></p>
-<p class="stack">Python, Docker, AWS, ChatGPT, Azure, Copilot, APIs, Pinecone</p>
+<p class="stack">Python, AWS (Lambda, S3, API Gateway), Azure, OpenAI API, Pinecone, Docker</p>
 <ul>
-  <li>Engineered AI agents in the cloud to automate contract creation and analysis, invoice review, timesheet generation, PowerPoint generation, etc., reducing production cost to <b>$0</b> while generating more than <b>$2 million</b> in value to clients.</li>
-  <li>Partnered with clients (including Adobe and Sony) to establish benchmarks, reducing review times by <b>&gt;50%</b></li>
+  <li>Built LLM agents on AWS that automate tasks, such as contract review, valued at more than <b>$2 million</b> by clients</li>
+  <li>Collaborated with clients including Adobe and Sony to set benchmarks, cutting review time by over <b>50%</b></li>
 </ul>
 
 <h2>Highlighted Projects</h2>
 <p class="row"><span>Lecture Assistant (w/ Ben Hung and Lucas Zheng)</span><span>June 2026</span></p>
-<p class="stack">Python (FastAPI, asyncio, sentence-transformers), WebSockets, Redis (Redis Stack), Deepgram, Anthropic Claude, Arize, Docker</p>
+<p class="stack">Python (asyncio, sentence-transformers), WebSockets, Redis, Deepgram, Claude API, Arize</p>
 <ul>
-  <li>Built a real-time service that ingests lecture audio, transcribes it, and orchestrates agents in sequence to generate questions</li>
-  <li>Instrumented distributed tracing through Arize AX and used Redis as the low-latency backbone powering RAG retrieval</li>
+  <li>Wrote the real-time pipeline that follows a live lecture transcript and runs three Claude agents to quiz the student</li>
+  <li>Added semantic search (RAG) in Redis so questions do not repeat; every LLM call is traced in Arize for monitoring</li>
 </ul>
 <p class="row"><span>Automated Research Digest</span><span>Sept. 2025</span></p>
-<p class="stack">Python (PyMuPDF, transformers, Pinecone, tiktoken), Docker, AWS (ECS, EventBridge, CloudWatch, ECR, IAM), Ollama, SendGrid</p>
+<p class="stack">Python, Docker, AWS (ECS, EventBridge, CloudWatch), Pinecone, Ollama</p>
 <ul>
-  <li>Deployed a containerized RAG pipeline (scrape → PDF parse → chunk → embed → retrieve + LLM-summarize → email)</li>
-  <li>Scheduled as an AWS task fired weekly by a cron rule with retrieval from Pinecone databases, processing <b>100,000+ papers</b></li>
+  <li>Deployed a containerized RAG pipeline (scrape <i>→</i> PDF parse <i>→</i> chunk <i>→</i> embed <i>→</i> retrieve + LLM-summarize <i>→</i> email)</li>
+  <li>Scheduled as an AWS task fired weekly by a cron rule with retrieval from Pinecone, processing <b>100,000+ papers</b></li>
 </ul>
 
 <h2>Technical Skills</h2>
-<p><b>Languages:</b> Python, C++, C, Java, PHP, JavaScript, TypeScript, HTML/CSS, SQL, Scripting (Bash, Powershell)</p>
-<p><b>Tools and Frameworks:</b> PyTorch, Hugging Face, scikit-learn, pandas, NumPy, XGBoost, LangChain (LangGraph, LangSmith), FastAPI, AutoGen, Git, Claude, Docker, AWS, Linux, Laravel, Redis, React, Node.js, REST APIs, MySQL, Django, Flask, Next.js</p>
-<p><b>Interests:</b> Free food, Social deduction and board games, Christopher Nolan movies, Star Wars, Football</p>
-<p><b>Awards:</b> SAT and PSAT Perfect Scores (1600/1600 and 1520/1520), 2x National Gold Medal Debater</p>
+<p><b>Languages:</b> Python, C++, C, Java, PHP, JavaScript, TypeScript, HTML/CSS, SQL, Scripting (Bash, PowerShell)</p>
+<p><b>Tools and Frameworks:</b> PyTorch, Hugging Face, scikit-learn, pandas, NumPy, XGBoost, LangChain (LangGraph, LangSmith), FastAPI, AutoGen, Git, Claude Code, Docker, AWS, Linux, Laravel, Redis, React, Node.js, REST APIs, MySQL, Django, Flask, Next.js</p>
+<p><b>Interests:</b> Free food, board games, Christopher Nolan movies, Football. <b>Awards:</b> SAT 1600, 2x National Gold Medal Debater.</p>
 </body>
 </html>
