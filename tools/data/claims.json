@@ -1,0 +1,42 @@
+{
+ "about": "Three claims from the blinded pilot of Conjecture Check, with the paper each comes from and what the agents did.",
+ "source": {
+  "repo": "https://github.com/MERC13/conjecture-check-public",
+  "demo": "https://conjecture-check.vercel.app"
+ },
+ "claims": [
+  {
+   "text": "The country a cheese comes from may explain over a third of the differences in its bacteria.",
+   "altered": false,
+   "change": null,
+   "journal": "Int J Mol Sci",
+   "year": 2026,
+   "paper": "https://doi.org/10.3390/ijms27219798",
+   "agents_right": true,
+   "searches": 41
+  },
+  {
+   "text": "Hydra, a tiny freshwater animal, may lack at least two families of jumping genes that came from insects.",
+   "altered": true,
+   "change": [
+    "Hydra carries them",
+    "Hydra lacks them"
+   ],
+   "journal": "PLoS One",
+   "year": 2020,
+   "paper": "https://doi.org/10.1371/journal.pone.0235984",
+   "agents_right": true,
+   "searches": 57
+  },
+  {
+   "text": "A cannabis plant can carry both sexes or only one. Its mitochondrial DNA may not be what decides which.",
+   "altered": false,
+   "change": null,
+   "journal": "AoB Plants",
+   "year": 2022,
+   "paper": "https://doi.org/10.1093/aobpla/plab068",
+   "agents_right": true,
+   "searches": 54
+  }
+ ]
+}
