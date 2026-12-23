@@ -25,12 +25,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Before the stylesheet, so the list never flashes up before the map. -->
-<script>document.documentElement.classList.add("map")</script>
-<link rel="stylesheet" href="assets/style.css?v=20261223">
+<!-- Before the stylesheet, so a ?view=map link never flashes the list first. -->
+<script>if (new URLSearchParams(location.search).get("view") === "map") document.documentElement.classList.add("map")</script>
+<link rel="stylesheet" href="assets/style.css?v=20261224">
 <script defer src="assets/data.js?v=20261223"></script>
-<script defer src="assets/demos.js?v=20261223"></script>
-<script defer src="assets/map.js?v=20261223" onerror="document.documentElement.classList.remove('map')"></script>
+<script defer src="assets/demos.js?v=20261224"></script>
+<script defer src="assets/map.js?v=20261224" onerror="document.documentElement.classList.remove('map')"></script>
 
 <script type="application/ld+json">
 {
@@ -107,10 +107,10 @@
   <h1><a href="./">Jonah Cha</a></h1>
   <p class="sub">UC Berkeley EECS, seeking Summer 2027 internships</p>
   <div class="lens" role="group" aria-label="What are you hiring for?" hidden></div>
-  <p class="acts"><button class="btn view" type="button" hidden>Read as a list</button> <a class="btn on" target="_blank" rel="noopener" href="assets/jonah-cha-resume.pdf?v=20261223">Résumé</a></p>
+  <p class="acts"><button class="btn view" type="button" hidden>See the map</button> <a class="btn on" target="_blank" rel="noopener" href="assets/jonah-cha-resume.pdf?v=20261223">Résumé</a></p>
 </header>
 
-<!-- Without JavaScript this is a page of colored panels. map.js turns the same articles into the map:
+<!-- The page is a list of colored panels. map.js can also show the same articles as a map, where
      each cell opens its article full screen. data-w holds a cell's weight for Anything, ML, AI agents, Software. -->
 <main id="main">
 

@@ -1,5 +1,5 @@
-// The map: every <article class="work"> becomes a cell, and a cell opens its article full screen.
-// Cell areas follow the weights in data-w for whatever the visitor is hiring for.
+// The page opens as a list, ordered by the weights in data-w for whatever the visitor is hiring for.
+// "See the map" turns every <article class="work"> into a cell sized by the same weights, and a cell opens its article full screen.
 (() => {
 const root = document.documentElement, main = document.getElementById("main"), bar = document.querySelector(".bar");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,11 +18,25 @@ const works = [...document.querySelectorAll(".work")].map((el) => {
 let lens = Math.max(0, LENSES.findIndex((l) => l[1] && l[1] === params.get("for"))), current = null;
 
 // ── Demos ────────────────────────────────────────────────────────────────
+// Back to the plain HTML that visitors without JavaScript see.
+function restDemo(w) {
+  w.eyes?.forEach((eye) => eye.disconnect());
+  w.eyes = [];
+  if (w.demo) w.demo.innerHTML = w.demoHTML;
+}
+// Builds a demo at its full size, so nothing moves while someone reads. The demo gets `seen(then, early)`, which runs
+// `then` when the reader gets there: at once on the map; in the list when it scrolls into view, or just before if early.
 function startDemo(w) {
   const run = window.Demos?.[w.el.dataset.demo];
+  restDemo(w);
   if (!run) return;
-  w.demo.innerHTML = w.demoHTML;
-  run(w.demo);
+  try {
+    run(w.demo, (then, early) => {
+      if (isMap()) return then();
+      const eye = new IntersectionObserver((list) => { if (list.some((e) => e.isIntersecting)) { eye.disconnect(); then(); } }, { rootMargin: early ? "800px 0px" : "0px 0px -35% 0px" });
+      eye.observe(w.demo); w.eyes.push(eye);
+    });
+  } catch (e) { restDemo(w); console.error(e); }
 }
 
 // ── Geometry: a weighted Voronoi diagram inside the box ───────────────────
@@ -217,32 +231,35 @@ const box = document.querySelector(".lens"), view = document.querySelector(".vie
 function address() {
   const q = new URLSearchParams();
   if (lens) q.set("for", LENSES[lens][1]);
-  if (!isMap()) q.set("view", "list");
-  history.replaceState(history.state, "", location.pathname + (q.size ? "?" + q : "") + location.hash);
+  if (isMap()) q.set("view", "map");
+  history.replaceState(history.state, "", location.pathname + (q.size ? "?" + q : "") + (current ? location.hash : ""));
 }
+// In the list, brings an article to the top of the window.
+const show = (w, behavior = "auto") => w?.el.scrollIntoView({ behavior });
 const sort = () => ranked().forEach((w) => main.append(w.el));
 box.append(make("b", { textContent: "I’m hiring for" }), ...LENSES.map(([text, , kind], i) => {
   const b = make("button", { type: "button" }, text);
   if (kind) { const dot = make("i"); dot.dataset.kind = kind; b.prepend(dot); }
   b.setAttribute("aria-pressed", i === lens);
-  b.onclick = () => { lens = i; [...box.querySelectorAll("button")].forEach((x, j) => x.setAttribute("aria-pressed", j === i)); sort(); settle(); address(); };
+  b.onclick = () => { lens = i; [...box.querySelectorAll("button")].forEach((x, j) => x.setAttribute("aria-pressed", j === i)); sort(); address(); isMap() ? settle() : show(ranked()[1], calm ? "auto" : "smooth"); };
   return b;
 }));
-const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting && !isMap()) { seen.unobserve(e.target); startDemo(works.find((w) => w.demo === e.target)); } }), { rootMargin: "0px 0px -15% 0px" });
 function setView(map) {
   root.classList.toggle("map", map);
   view.textContent = map ? "Read as a list" : "See the map";
-  works.forEach((w) => { if (w.demo) map ? seen.unobserve(w.demo) : seen.observe(w.demo); });
+  works.forEach(map ? restDemo : startDemo);
   if (map) { scrollTo(0, 0); layout(); }
 }
 view.onclick = () => { setView(!isMap()); address(); };
+addEventListener("beforeprint", () => works.forEach(restDemo));
+addEventListener("afterprint", () => isMap() ? current && startDemo(current) : works.forEach(startDemo));
 
 main.prepend(cells);
 box.hidden = view.hidden = false;
 sort();
-setView(params.get("view") !== "list");
+setView(params.get("view") === "map");
 let wait, size = W + "x" + H;
 new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(() => { const now = cells.clientWidth + "x" + cells.clientHeight; if (isMap() && now !== size) { size = now; layout(); } }, 120); }).observe(cells);
 document.fonts?.ready.then(() => isMap() && draw());
-if (isMap()) sync(); else if (OLD[location.hash.slice(1)]) document.getElementById(OLD[location.hash.slice(1)]).scrollIntoView();
+isMap() ? sync() : show(wanted());
 })();

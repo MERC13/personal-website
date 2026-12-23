@@ -1,7 +1,8 @@
 # personal-website
 
-Source for [merc13.github.io/personal-website](https://merc13.github.io/personal-website/), a portfolio you explore as
-a map. Each project is a cell. Say what you're hiring for and the cells resize to match; open one to try the project.
+Source for [merc13.github.io/personal-website](https://merc13.github.io/personal-website/), a portfolio where
+each project has something to try. Say what you're hiring for and the most relevant work moves to the top. "See the map"
+shows the same projects as cells that resize to match.
 
 [![The map: thirteen colored cells, one per project, around Jonah Cha's photo](assets/img/og.png)](https://merc13.github.io/personal-website/)
 
@@ -10,7 +11,7 @@ No framework, build step or dependency: GitHub Pages serves these files as they 
 | File | What it does |
 | --- | --- |
 | `index.html` | All the text, as plain articles that read without JavaScript |
-| `assets/map.js` | Turns the articles into the map, opens and closes them, and keeps the address in step |
+| `assets/map.js` | Orders the list, turns the articles into the map, and keeps the address in step |
 | `assets/demos.js` | The small interactive piece inside each project |
 | `assets/data.js` | Real results behind the demos, written by `tools/build_data.py` |
 | `assets/style.css` | Colors, layout, dark mode and print |
@@ -24,9 +25,9 @@ the areas match, so changing the choice animates from one layout to the next. It
 
 Links you can share:
 
-- `?for=ml`, `?for=agents` or `?for=software` starts on that view.
-- `?view=list` shows everything as one page.
-- `#muon`, or any other article's `id`, opens that project.
+- `?for=ml`, `?for=agents` or `?for=software` puts that kind of work first.
+- `?view=map` starts on the map.
+- `#muon`, or any other article's `id`, goes to that project.
 
 ## Run it locally
 
