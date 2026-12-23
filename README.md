@@ -1,9 +1,9 @@
-# personal-website
+# merc13.github.io
 
-Source for [merc13.github.io/personal-website](https://merc13.github.io/personal-website/), a portfolio you explore as
+Source for [merc13.github.io](https://merc13.github.io/), a portfolio you explore as
 a map. Each project is a cell. Say what you're hiring for and the cells resize to match; open one to try the project.
 
-[![The map: thirteen colored cells, one per project, around Jonah Cha's photo](assets/img/og.png)](https://merc13.github.io/personal-website/)
+[![The map: thirteen colored cells, one per project, around Jonah Cha's photo](assets/img/og.png)](https://merc13.github.io/)
 
 No framework, build step or dependency: GitHub Pages serves these files as they are.
 
@@ -30,14 +30,14 @@ Links you can share:
 
 ## Run it locally
 
-GitHub Pages serves the site under `/personal-website/`, so serve the parent folder:
-
 ```sh
-cd ..
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000/personal-website/>.
+Then open <http://localhost:8000>.
+
+The site used to be at `/personal-website/`. The page in that folder and a line in `404.html` forward old links, so keep
+both.
 
 ## Change something
 
