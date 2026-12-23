@@ -1,5 +1,6 @@
 // The small interactive piece inside each project. Every function takes the project's .demo element,
 // which holds a plain-HTML result for visitors without JavaScript, and replaces or extends it.
+// It takes up its full height at once; anything that moves by itself waits for `seen` (see startDemo in map.js).
 // Colours come from the CSS variables --ink, --field, --pop and --soft. Real results come from data.js.
 (() => {
 const D = window.SITE_DATA, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -28,25 +29,27 @@ function claim(el) {
 }
 
 // Worlds: drag between the filmed frame and the restyled one
-function wipe(el) {
-  el.innerHTML = `<div class="wipe"><img src="assets/img/worlds-restyled.jpg" alt="The same street with the road and grass redrawn in chalk and paint; the people are unchanged"><img class="top" src="assets/img/worlds-filmed.jpg" alt="A street scene as filmed"><i></i>
+function wipe(el, seen) {
+  el.innerHTML = `<div class="wipe"><img loading="lazy" src="assets/img/worlds-restyled.jpg" alt="The same street with the road and grass redrawn in chalk and paint; the people are unchanged"><img class="top" loading="lazy" src="assets/img/worlds-filmed.jpg" alt="A street scene as filmed"><i></i>
     <input type="range" min="0" max="100" value="100" aria-label="Drag to compare the filmed and restyled frames"></div>`;
   const box = $(".wipe", el), range = $("input", el);
   let touched = false;
   const set = (v) => box.style.setProperty("--x", v + "%");
   range.oninput = () => { touched = true; set(range.value); };
   if (calm) { range.value = 42; set(42); return; }
-  const start = performance.now() + 350;
-  (function frame(t) {
-    if (touched || !box.isConnected) return;
-    const p = Math.min(1, Math.max(0, (t - start) / 1300)), v = 100 - 58 * (1 - (1 - p) ** 3);
-    range.value = v; set(v);
-    if (p < 1) requestAnimationFrame(frame);
-  })(start);
+  seen(() => {
+    const start = performance.now() + 350;
+    (function frame(t) {
+      if (touched || !box.isConnected) return;
+      const p = Math.min(1, Math.max(0, (t - start) / 1300)), v = 100 - 58 * (1 - (1 - p) ** 3);
+      range.value = v; set(v);
+      if (p < 1) requestAnimationFrame(frame);
+    })(start);
+  });
 }
 
 // Muon vs AdamW: the measured error curves, raced to an error of 0.04
-function race(el) {
+function race(el, seen) {
   el.innerHTML = `<div class="race"><svg role="img" aria-label="Error by training step. Muon reaches error 0.04 at step 610, AdamW at step 2,030."></svg>
     <div class="row"><button class="btn" type="button">Race again</button><span role="status"></span></div></div>`;
   const svg = $("svg", el), status = $("span", el), W = Math.max(300, el.clientWidth), H = Math.max(230, Math.min(W * .47, innerHeight * .42)), L = 42, R = 66, T = 14, B = 34, LAST = 2200;
@@ -84,7 +87,7 @@ function race(el) {
     })(start);
   }
   $("button", el).onclick = go;
-  calm ? draw(LAST) : go();
+  if (calm) draw(LAST); else { draw(20); seen(go); }
 }
 
 // Robot repair: eight setups against a random edit, and what changes if the robot is told the answer
@@ -121,55 +124,53 @@ function repair(el) {
 }
 
 // Brain decoder: 897 images, and how many first guesses are right
-function brain(el) {
+function brain(el, seen) {
   el.innerHTML = `<div class="dots" aria-hidden="true">${"<i></i>".repeat(897)}</div><div class="row" role="group" aria-label="Who is guessing"><button class="btn" type="button">The decoder</button><button class="btn" type="button">Chance</button></div><p class="say" role="status"></p>`;
   const dots = $$("i", el), buttons = $$("button", el), say = $(".say", el);
   // which dots light up is only a picture: the result is how many
   let seed = 7;
   const random = () => (seed = seed * 16807 % 2147483647) / 2147483647, order = dots.map((_, i) => [random(), i]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+  const SAY = ["From the scan alone, the decoder’s first pick is right about 155 times in 897.", "Guess which of 897 images someone saw, 897 times, and you’d be right about once."];
   function set(k) {
     press(buttons, k);
     order.forEach((j, n) => { dots[j].className = n < (k ? 1 : 155) ? "hit" : ""; dots[j].style.transitionDelay = calm || k ? "0s" : n * 3 + "ms"; });
-    say.textContent = k ? "Guess which of 897 images someone saw, 897 times, and you’d be right about once." : "From the scan alone, the decoder’s first pick is right about 155 times in 897.";
+    say.textContent = SAY[k];
   }
   buttons.forEach((b, i) => b.onclick = () => set(i));
-  requestAnimationFrame(() => set(0));
+  press(buttons, 0); say.textContent = SAY[0];
+  seen(() => requestAnimationFrame(() => set(0)));
 }
 
 // AttentionRetention: a scripted lecture that stops to ask a question
-function lecture(el) {
+function lecture(el, seen) {
   const LINES = ["So the gradient points in the direction that increases the loss fastest.", "Gradient descent takes a step the other way, scaled by the learning rate.", "Make that rate too large and you overshoot the minimum, and the loss blows up.", "Okay. Let’s switch gears and talk about momentum…"];
-  el.innerHTML = `<div class="script"></div><div class="quiz" hidden><p><b>Topic finished. Quick check:</b> what happens if the learning rate is too large?</p><div class="row"><button class="btn" type="button">The loss can grow</button><button class="btn" type="button">Training crawls</button></div><p class="out" role="status"></p></div><p class="note">A sample lecture. The real one listens to live audio.</p>`;
+  el.innerHTML = `<div class="script"></div><div class="quiz wait"><p><b>Topic finished. Quick check:</b> what happens if the learning rate is too large?</p><div class="row"><button class="btn" type="button">The loss can grow</button><button class="btn" type="button">Training crawls</button></div><p class="out" role="status"></p></div><p class="note">A sample lecture. The real one listens to live audio.</p>`;
   const script = $(".script", el), quiz = $(".quiz", el), out = $(".out", el), buttons = $$("button", el);
   buttons.forEach((b, i) => b.onclick = () => {
     buttons.forEach((x, j) => { x.disabled = true; x.classList.toggle("on", !j); });
     out.textContent = i ? "Not quite. Too small crawls; too large jumps past the minimum." : "Right. A big step jumps past the minimum.";
   });
-  if (calm) { script.innerHTML = LINES.map((l) => `<p>${l}</p>`).join(""); quiz.hidden = false; return; }
+  if (calm) { script.innerHTML = LINES.map((l) => `<p>${l}</p>`).join(""); quiz.classList.remove("wait"); return; }
+  // every word is in place from the start, and turns visible as it is said
+  script.innerHTML = LINES.map((l) => `<p>${l.split(" ").map((w) => `<span class="wait">${w}</span>`).join(" ")}</p>`).join("");
+  const words = $$("span", script);
   let i = 0;
-  (function speak() {
+  seen(function speak() {
     if (!script.isConnected) return;
-    if (i === LINES.length) { quiz.hidden = false; return; }
-    const p = document.createElement("p"), words = LINES[i++].split(" ");
-    script.append(p);
-    let k = 0;
-    (function word() {
-      if (!script.isConnected) return;
-      p.textContent = words.slice(0, ++k).join(" ");
-      setTimeout(k < words.length ? word : speak, k < words.length ? 70 : 260);
-    })();
-  })();
+    if (i === words.length) { quiz.classList.remove("wait"); return; }
+    const word = words[i++];
+    word.classList.remove("wait");
+    setTimeout(speak, word.nextSibling ? 70 : 260);
+  });
 }
 
 // Computer vision: three glass plates from 1911. Drag them into place, or let the coarse-to-fine search do it.
 // plates.jpg holds the red, green and blue plates in its three channels, still out of line.
-function plates(el) {
-  const NAMES = ["red", "green"];
-  const img = new Image();
+function plates(el, seen) {
+  const NAMES = ["red", "green"], img = new Image(), w = 494, h = 428; // the size of plates.jpg
+  el.innerHTML = `<div class="plates"><canvas width="${w}" height="${h}" tabindex="0" role="img" aria-label="Portrait of the Emir of Bukhara, 1911. Drag, or use the arrow keys, to move the chosen plate."></canvas>
+      <div class="row"><button class="btn" type="button">Red plate</button><button class="btn" type="button">Green plate</button><button class="btn" type="button">Line them up for me</button></div><p class="say" role="status">The camera took this portrait three times, through red, green and blue filters. Drag the picture to move the red plate, or let the code line it up.</p></div>`;
   img.onload = () => {
-    const w = img.naturalWidth, h = img.naturalHeight;
-    el.innerHTML = `<div class="plates"><canvas width="${w}" height="${h}" tabindex="0" role="img" aria-label="Portrait of the Emir of Bukhara, 1911. Drag, or use the arrow keys, to move the chosen plate."></canvas>
-      <div class="row"><button class="btn" type="button">Red plate</button><button class="btn" type="button">Green plate</button><button class="btn" type="button">Line them up for me</button></div><p class="say" role="status"></p></div>`;
     const canvas = $("canvas", el), ctx = canvas.getContext("2d", { willReadFrequently: true }), say = $(".say", el), buttons = $$("button", el);
     ctx.drawImage(img, 0, 0);
     const shot = ctx.getImageData(0, 0, w, h), plate = [0, 1, 2].map((c) => Float32Array.from({ length: w * h }, (_, i) => shot.data[i * 4 + c]));
@@ -212,9 +213,8 @@ function plates(el) {
     canvas.onpointerup = canvas.onpointercancel = () => { last = null; };
     canvas.onkeydown = (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); move(...d); } };
     choose(0); draw();
-    say.textContent = "The camera took this portrait three times, through red, green and blue filters. Drag the picture to move the red plate, or let the code line it up.";
   };
-  img.src = "assets/img/plates.jpg";
+  seen(() => { img.src = "assets/img/plates.jpg"; }, true);
 }
 // Finds the shift that best matches a plate's edges to the blue plate's: a wide search on a quarter-size copy,
 // then a few pixels either way at half and full size. Returns the best shift after each size, in full-size pixels.
