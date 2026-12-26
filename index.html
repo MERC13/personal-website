@@ -14,7 +14,7 @@
 <meta property="og:title" content="Jonah Cha">
 <meta property="og:description" content="I build ML systems and test whether they really work. EECS at UC Berkeley, looking for Summer 2027 internships.">
 <meta property="og:url" content="https://merc13.github.io/personal-website/">
-<meta property="og:image" content="https://merc13.github.io/personal-website/assets/img/og.png?v=20261223">
+<meta property="og:image" content="https://merc13.github.io/personal-website/assets/img/og.png?v=20261226">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A map of Jonah Cha’s projects, one colored cell each">
@@ -29,7 +29,7 @@
 <script>if (new URLSearchParams(location.search).get("view") === "map") document.documentElement.classList.add("map")</script>
 <link rel="stylesheet" href="assets/style.css?v=20261224">
 <script defer src="assets/data.js?v=20261223"></script>
-<script defer src="assets/demos.js?v=20261224"></script>
+<script defer src="assets/demos.js?v=20261226"></script>
 <script defer src="assets/map.js?v=20261224" onerror="document.documentElement.classList.remove('map')"></script>
 
 <script type="application/ld+json">
@@ -40,7 +40,7 @@
       "@type": "ProfilePage",
       "@id": "https://merc13.github.io/personal-website/#page",
       "url": "https://merc13.github.io/personal-website/",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-26",
       "mainEntity": { "@id": "https://merc13.github.io/personal-website/#person" }
     },
     {
@@ -355,18 +355,21 @@
     </div>
   </article>
 
-  <article class="work" id="job-ledger" data-short="job-search agent" data-kind="software" data-shade="1" data-w="6 2 9 13" data-demo="missed" data-full="A daily agent that reports what it missed" aria-labelledby="job-ledger-h">
+  <article class="work" id="job-ledger" data-short="job-search agent" data-kind="software" data-shade="1" data-w="8 2 9 14" data-demo="missed" data-full="A daily agent that reports what it missed" aria-labelledby="job-ledger-h">
     <div class="in">
       <div class="txt">
         <h2 id="job-ledger-h">job-ledger</h2>
-        <p class="lead">A job-search agent that admits what it missed. It reads public job boards every day, decides which postings fit, and estimates how many it never saw. It has a spending cap, encrypted backups and a dashboard. The code will be public later.</p>
+        <p class="lead">A job-search agent that admits what it missed. Every day it checks about 480 public job boards, decides which postings fit, and estimates how many it never saw. I built it for my own internship search, with a spending cap, a dashboard, and backups it tests by restoring them.</p>
         <p class="stack">Python, PostgreSQL, GitHub Actions, Next.js, Claude API</p>
+        <p class="row">
+          <a class="btn on" target="_blank" rel="noopener" href="https://github.com/MERC13/job-ledger">Code</a>
+        </p>
       </div>
       <div class="show">
         <h3>How many jobs did nobody find?</h3>
         <div class="demo">
-          <p class="big">Daily</p>
-          <p class="line">agent that reports what it checked and what it missed</p>
+          <p class="big">480 boards</p>
+          <p class="line">checked every day, with an estimate of the jobs it missed</p>
         </div>
       </div>
     </div>
