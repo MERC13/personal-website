@@ -246,10 +246,11 @@ function align(plate, blue, w, h) {
 
 // job-ledger: two searches, and what their overlap says about the jobs neither one found.
 // The arithmetic is the agent's own (Chapman's estimator, and no estimate below 7 in common).
+// Counts from job-ledger's receipt for its run of December 26, 2026, and its own sum (src/job_ledger/public_list/estimate.py).
 function missed(el) {
-  const A = 120, B = 80, W = Math.max(300, Math.min(620, el.clientWidth)), r1 = Math.min(112, W / 3.75), H = 2 * r1 + 56, r2 = r1 * Math.sqrt(B / A);
+  const A = 1147, B = 654, BOTH = 228, num = (n) => n.toLocaleString("en-US"), W = Math.max(300, Math.min(620, el.clientWidth)), r1 = Math.min(112, W / 3.75), H = 2 * r1 + 56, r2 = r1 * Math.sqrt(B / A);
   el.innerHTML = `<div class="missed"><svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="Two circles, the jobs each search found, overlapping by the jobs both found"></svg>
-    <label>Jobs both searches found<br><input type="range" min="0" max="${B}" value="48"></label><p class="say" role="status"></p><p class="note">Example numbers. The sums are the agent’s own.</p></div>`;
+    <label>Jobs both searches found<br><input type="range" min="0" max="${B}" value="${BOTH}"></label><p class="say" role="status"></p><p class="note">Real counts from December 26, 2026, on the job-board systems it can read. Drag to change the overlap.</p></div>`;
   const svg = $("svg", el), range = $("input", el), say = $(".say", el);
   const lens = (d) => {
     if (d >= r1 + r2) return 0;
@@ -261,15 +262,15 @@ function missed(el) {
     const both = +range.value, target = both / A * Math.PI * r1 * r1;
     let lo = r1 - r2, hi = r1 + r2;
     for (let i = 0; i < 40; i++) { const d = (lo + hi) / 2; lens(d) > target ? lo = d : hi = d; }
-    const d = (lo + hi) / 2, x1 = r1 + 3, x2 = x1 + d, cy = r1 + 50, right = Math.max(x1 + r1, x2 + r2);
+    const d = (lo + hi) / 2, x1 = r1 + 3, x2 = x1 + d, cy = r1 + 50, right = Math.max(x1 + r1, x2 + r2), room = Math.min(x1 + r1, right) - x2 + r2;
     svg.innerHTML = `<circle class="c f1" cx="${x1}" cy="${cy}" r="${r1}"/><circle class="c f2" cx="${x2}" cy="${cy}" r="${r2}"/>
-      <text class="name" x="3" y="14">Job feeds</text><text x="3" y="34">found ${A}</text>
-      <text class="name" x="${2 * (r1 + r2) + 3}" y="14" text-anchor="end">A public list</text><text x="${2 * (r1 + r2) + 3}" y="34" text-anchor="end">found ${B}</text>
-      ${both > 11 ? `<text class="name" x="${(x2 - r2 + Math.min(x1 + r1, right)) / 2}" y="${cy + 5}" text-anchor="middle">${both > 34 ? both + " in both" : both}</text>` : ""}`;
+      <text class="name" x="3" y="14">A public list</text><text x="3" y="34">found ${num(A)}</text>
+      <text class="name" x="${2 * (r1 + r2) + 3}" y="14" text-anchor="end">Boards it knew</text><text x="${2 * (r1 + r2) + 3}" y="34" text-anchor="end">found ${num(B)}</text>
+      ${room > 34 ? `<text class="name" x="${(x2 - r2 + Math.min(x1 + r1, right)) / 2}" y="${cy + 5}" text-anchor="middle">${room > 92 ? both + " in both" : both}</text>` : ""}`;
     const found = A + B - both, total = (A + 1) * (B + 1) / (both + 1) - 1, gap = Math.round(total - found);
     say.textContent = both < 7 ? "Too few in common to say anything. The agent shows both counts and makes no estimate."
-      : gap < 1 ? `The list found nothing the feeds missed, so ${found} jobs is probably all of them.`
-      : `Together they found ${found} jobs. With this much overlap, about ${gap} more ${gap > 1 ? "are" : "is"} probably out there that neither one saw.`;
+      : gap < 1 ? `The list had every job the boards did, so ${num(found)} is probably all of them.`
+      : `Together they found ${num(found)} jobs. With this much overlap, about ${num(+gap.toPrecision(3))} more ${gap > 1 ? "are" : "is"} probably out there that neither one saw.`;
   }
   range.oninput = draw;
   draw();
