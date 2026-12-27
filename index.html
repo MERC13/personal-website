@@ -14,7 +14,7 @@
 <meta property="og:title" content="Jonah Cha">
 <meta property="og:description" content="I build ML systems and test whether they really work. EECS at UC Berkeley, looking for Summer 2027 internships.">
 <meta property="og:url" content="https://merc13.github.io/personal-website/">
-<meta property="og:image" content="https://merc13.github.io/personal-website/assets/img/og.png?v=20261226">
+<meta property="og:image" content="https://merc13.github.io/personal-website/assets/img/og.png?v=20261227">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A map of Jonah Cha’s projects, one colored cell each">
@@ -40,7 +40,7 @@
       "@type": "ProfilePage",
       "@id": "https://merc13.github.io/personal-website/#page",
       "url": "https://merc13.github.io/personal-website/",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "mainEntity": { "@id": "https://merc13.github.io/personal-website/#person" }
     },
     {
@@ -187,69 +187,6 @@
     </div>
   </article>
 
-  <article class="work" id="conjecture-check" data-short="testing AI agents" data-kind="agents" data-shade="0" data-w="10 7 14 11" data-demo="claim" aria-labelledby="conjecture-check-h">
-    <div class="in">
-      <div class="txt">
-        <h2 id="conjecture-check-h">Conjecture Check</h2>
-        <p class="lead">When an AI agent says nobody has published an idea, can you believe it? I gave Claude agents claims with known answers and scored their searches. They found 14 of 15 published claims and wrongly matched none of the 10 altered ones.</p>
-        <p class="stack">Python, Claude agents, Next.js</p>
-        <p class="row">
-          <a class="btn on" target="_blank" rel="noopener" href="https://conjecture-check.vercel.app">Play the full version</a>
-          <a class="btn" target="_blank" rel="noopener" href="https://github.com/MERC13/conjecture-check-public">Code</a>
-        </p>
-      </div>
-      <div class="show">
-        <h3>Has this been published?</h3>
-        <div class="demo">
-          <p class="big">14 of 15</p>
-          <p class="line">published claims found by AI agents in a blinded test</p>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="work" id="worlds" data-short="video editor" data-kind="software" data-shade="0" data-w="10 8 5 16" data-demo="wipe" data-full="Restyle a video by repainting one image" aria-labelledby="worlds-h">
-    <div class="in">
-      <div class="txt">
-        <h2 id="worlds-h">Worlds</h2>
-        <p class="lead">A video editor in the browser. Paint a new style onto any part of a scene, and the people in it stay exactly as filmed. It was our CS 180 final project, built by a team of four. I made the first interface and worked on every part after that, including the film.</p>
-        <p class="stack">JavaScript, Stable Diffusion, ControlNet, SAM 2</p>
-        <p class="row">
-          <a class="btn on" target="_blank" rel="noopener" href="https://cs-180-worlds.vercel.app">Open the editor</a>
-          <a class="btn" target="_blank" rel="noopener" href="https://cs-180-worlds.vercel.app/writeup/">Watch the film</a>
-          <a class="btn" target="_blank" rel="noopener" href="https://github.com/garysun1/CS-180-Final-Project">Code</a>
-        </p>
-      </div>
-      <div class="show">
-        <h3>Restyle the street, keep the people</h3>
-        <div class="demo">
-          <p class="big">1 image</p>
-          <p class="line">restyled per clip, so video edits play instantly</p>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="work" id="muon" data-short="optimizer study" data-kind="research" data-shade="0" data-w="9 14 4 5" data-demo="race" aria-labelledby="muon-h">
-    <div class="in">
-      <div class="txt">
-        <h2 id="muon-h">Muon vs AdamW</h2>
-        <p class="lead">Does the optimizer change what a transformer learns, or only how fast it learns? Muon got to the same error in a third of the steps, and it had learned different things on the way. This was our CS 182 final paper, written by four people. I ran the experiments and led the writing.</p>
-        <p class="stack">PyTorch, GPT-2, in-context learning</p>
-        <p class="row">
-          <a class="btn on" target="_blank" rel="noopener" href="https://github.com/MERC13/cs182finalproject">Code and results</a>
-        </p>
-      </div>
-      <div class="show">
-        <h3>Two optimizers race to the same error</h3>
-        <div class="demo">
-          <p class="big">3.3×</p>
-          <p class="line">fewer training steps than AdamW, on the same model</p>
-        </div>
-      </div>
-    </div>
-  </article>
-
   <article class="work" id="brain" data-short="images from fMRI" data-kind="research" data-shade="1" data-w="10 14 4 5" data-demo="brain" aria-labelledby="brain-h">
     <div class="in">
       <div class="txt">
@@ -267,68 +204,7 @@
     </div>
   </article>
 
-  <article class="work" id="robot-repair" data-short="robot learning" data-kind="research" data-shade="2" data-w="9 13 6 5" data-demo="repair" aria-labelledby="robot-repair-h">
-    <div class="in">
-      <div class="txt">
-        <h2 id="robot-repair-h">Robot repair</h2>
-        <p class="lead">A probe can tell when a robot policy is going wrong (AUROC 0.88 to 0.92). Fixing it is harder: none of the eight repair methods a real robot could run clearly beat a random edit of the same size.</p>
-        <p class="stack">PyTorch, DINOv2, world models, MuJoCo</p>
-        <p class="row">
-          <a class="btn on" target="_blank" rel="noopener" href="https://github.com/MERC13/failure-detection-WM">Code and full log</a>
-        </p>
-      </div>
-      <div class="show">
-        <h3>Can a smart fix beat a random one?</h3>
-        <div class="demo">
-          <p class="big">0 of 8</p>
-          <p class="line">repair methods beat a random edit</p>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="work" id="vision" data-short="5 projects" data-kind="research" data-shade="1" data-w="7 10 2 6" data-demo="plates" data-full="Five projects, from glass plates to flow matching" aria-labelledby="vision-h">
-    <div class="in">
-      <div class="txt">
-        <h2 id="vision-h">Computer vision</h2>
-        <p class="lead">Five projects from CS 180 at Berkeley: a dolly zoom, aligning color plates, hybrid images and blending, stitching panoramas, and flow models, including one I trained to draw digits from noise.</p>
-        <p class="stack">Python, NumPy, OpenCV, PyTorch</p>
-        <p class="row">
-          <a class="btn on" target="_blank" rel="noopener" href="https://merc13.github.io/cs180/">See all five</a>
-          <a class="btn" target="_blank" rel="noopener" href="https://github.com/MERC13/cs180">Code</a>
-        </p>
-      </div>
-      <div class="show">
-        <h3>Line up a color photo from 1911</h3>
-        <div class="demo">
-          <p class="big">5 projects</p>
-          <p class="line">from 1911 glass plates to flow matching</p>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="work" id="attention-retention" data-short="live lecture quiz" data-kind="agents" data-shade="1" data-w="7 4 12 10" data-demo="lecture" data-full="Three agents quiz you during a live lecture" data-name="Attention&shy;Retention" aria-labelledby="attention-retention-h">
-    <div class="in">
-      <div class="txt">
-        <h2 id="attention-retention-h">AttentionRetention</h2>
-        <p class="lead">It listens to a live lecture, notices when a topic ends and asks you a question before your attention drifts. Built with Ben Hung and Lucas Zheng. I built the backend.</p>
-        <p class="stack">FastAPI, WebSockets, Redis, Deepgram, Claude, Arize</p>
-        <p class="row">
-          <a class="btn on" target="_blank" rel="noopener" href="https://github.com/20ben/attentionretention">Code</a>
-        </p>
-      </div>
-      <div class="show">
-        <h3>A lecture that checks you’re listening</h3>
-        <div class="demo">
-          <p class="big">3 agents</p>
-          <p class="line">listen to a live lecture and quiz you on it</p>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="work" id="cybergym" data-short="security benchmark" data-kind="agents" data-shade="2" data-w="8 8 11 5" data-demo="steps" data-full="920 real vulnerabilities to test security agents" aria-labelledby="cybergym-h">
+  <article class="work" id="cybergym" data-short="security benchmark" data-kind="agents" data-shade="2" data-w="10 8 14 5" data-demo="steps" data-full="920 real vulnerabilities to test security agents" aria-labelledby="cybergym-h">
     <div class="in">
       <div class="txt">
         <h2 id="cybergym-h">CyberGym-E2E</h2>
@@ -355,28 +231,27 @@
     </div>
   </article>
 
-  <article class="work" id="job-ledger" data-short="job-search agent" data-kind="software" data-shade="1" data-w="8 2 9 14" data-demo="missed" data-full="A daily agent that reports what it missed" aria-labelledby="job-ledger-h">
+  <article class="work" id="muon" data-short="optimizer study" data-kind="research" data-shade="0" data-w="10 14 4 5" data-demo="race" aria-labelledby="muon-h">
     <div class="in">
       <div class="txt">
-        <h2 id="job-ledger-h">job-ledger</h2>
-        <p class="lead">A job-search agent that admits what it missed. Every day it checks about 480 public job boards, decides which postings fit, and estimates how many it never saw. I built it for my own internship search, with a spending cap, a dashboard, and backups it tests by restoring them.</p>
-        <p class="stack">Python, PostgreSQL, GitHub Actions, Next.js, Claude API</p>
+        <h2 id="muon-h">Muon vs AdamW</h2>
+        <p class="lead">Does the optimizer change what a transformer learns, or only how fast it learns? Muon got to the same error in a third of the steps, and it had learned different things on the way. This was our CS 182 final paper, written by four people. I ran the experiments and led the writing.</p>
+        <p class="stack">PyTorch, GPT-2, in-context learning</p>
         <p class="row">
-          <a class="btn on" target="_blank" rel="noopener" href="https://job-ledger-dashboard.vercel.app">Open the live site</a>
-          <a class="btn" target="_blank" rel="noopener" href="https://github.com/MERC13/job-ledger">Code</a>
+          <a class="btn on" target="_blank" rel="noopener" href="https://github.com/MERC13/cs182finalproject">Code and results</a>
         </p>
       </div>
       <div class="show">
-        <h3>How many jobs did nobody find?</h3>
+        <h3>Two optimizers race to the same error</h3>
         <div class="demo">
-          <p class="big">480 boards</p>
-          <p class="line">checked every day, with an estimate of the jobs it missed</p>
+          <p class="big">3.3×</p>
+          <p class="line">fewer training steps than AdamW, on the same model</p>
         </div>
       </div>
     </div>
   </article>
 
-  <article class="work" id="legal-agents" data-short="contracts, invoices" data-kind="agents" data-shade="0" data-w="7 4 11 10" data-demo="steps" aria-labelledby="legal-agents-h">
+  <article class="work" id="legal-agents" data-short="contracts, invoices" data-kind="agents" data-shade="0" data-w="9 4 12 10" data-demo="steps" aria-labelledby="legal-agents-h">
     <div class="in">
       <div class="txt">
         <h2 id="legal-agents-h">Legal agents</h2>
@@ -402,7 +277,7 @@
     </div>
   </article>
 
-  <article class="work" id="stoahub" data-short="debate platform" data-kind="software" data-shade="2" data-w="6 2 2 13" aria-labelledby="stoahub-h">
+  <article class="work" id="stoahub" data-short="debate platform" data-kind="software" data-shade="2" data-w="9 2 2 15" aria-labelledby="stoahub-h">
     <div class="in">
       <div class="txt">
         <h2 id="stoahub-h">StoaHub</h2>
@@ -422,7 +297,70 @@
     </div>
   </article>
 
-  <article class="work" id="research-digest" data-short="weekly email" data-kind="agents" data-shade="1" data-w="5 3 10 8" data-demo="steps" data-full="A weekly email, from 100,000+ papers" aria-labelledby="research-digest-h">
+  <article class="work" id="job-ledger" data-short="job-search agent" data-kind="software" data-shade="1" data-w="9 2 11 15" data-demo="missed" data-full="A daily agent that reports what it missed" aria-labelledby="job-ledger-h">
+    <div class="in">
+      <div class="txt">
+        <h2 id="job-ledger-h">job-ledger</h2>
+        <p class="lead">A job-search agent that admits what it missed. Every day it checks about 480 public job boards, decides which postings fit, and estimates how many it never saw. I built it for my own internship search, with a spending cap, a dashboard, and backups it tests by restoring them.</p>
+        <p class="stack">Python, PostgreSQL, GitHub Actions, Next.js, Claude API</p>
+        <p class="row">
+          <a class="btn on" target="_blank" rel="noopener" href="https://job-ledger-dashboard.vercel.app">Open the live site</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://github.com/MERC13/job-ledger">Code</a>
+        </p>
+      </div>
+      <div class="show">
+        <h3>How many jobs did nobody find?</h3>
+        <div class="demo">
+          <p class="big">480 boards</p>
+          <p class="line">checked every day, with an estimate of the jobs it missed</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="work" id="attention-retention" data-short="live lecture quiz" data-kind="agents" data-shade="1" data-w="8 4 11 10" data-demo="lecture" data-full="Three agents quiz you during a live lecture" data-name="Attention&shy;Retention" aria-labelledby="attention-retention-h">
+    <div class="in">
+      <div class="txt">
+        <h2 id="attention-retention-h">AttentionRetention</h2>
+        <p class="lead">It listens to a live lecture, notices when a topic ends and asks you a question before your attention drifts. Built with Ben Hung and Lucas Zheng. I built the backend.</p>
+        <p class="stack">FastAPI, WebSockets, Redis, Deepgram, Claude, Arize</p>
+        <p class="row">
+          <a class="btn on" target="_blank" rel="noopener" href="https://github.com/20ben/attentionretention">Code</a>
+        </p>
+      </div>
+      <div class="show">
+        <h3>A lecture that checks you’re listening</h3>
+        <div class="demo">
+          <p class="big">3 agents</p>
+          <p class="line">listen to a live lecture and quiz you on it</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="work" id="worlds" data-short="video editor" data-kind="software" data-shade="0" data-w="8 8 5 14" data-demo="wipe" data-full="Restyle a video by repainting one image" aria-labelledby="worlds-h">
+    <div class="in">
+      <div class="txt">
+        <h2 id="worlds-h">Worlds</h2>
+        <p class="lead">A video editor in the browser. Paint a new style onto any part of a scene, and the people in it stay exactly as filmed. It was our CS 180 final project, built by a team of four. I made the first interface and worked on every part after that, including the film.</p>
+        <p class="stack">JavaScript, Stable Diffusion, ControlNet, SAM 2</p>
+        <p class="row">
+          <a class="btn on" target="_blank" rel="noopener" href="https://cs-180-worlds.vercel.app">Open the editor</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://cs-180-worlds.vercel.app/writeup/">Watch the film</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://github.com/garysun1/CS-180-Final-Project">Code</a>
+        </p>
+      </div>
+      <div class="show">
+        <h3>Restyle the street, keep the people</h3>
+        <div class="demo">
+          <p class="big">1 image</p>
+          <p class="line">restyled per clip, so video edits play instantly</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="work" id="research-digest" data-short="weekly email" data-kind="agents" data-shade="1" data-w="7 3 10 8" data-demo="steps" data-full="A weekly email, from 100,000+ papers" aria-labelledby="research-digest-h">
     <div class="in">
       <div class="txt">
         <h2 id="research-digest-h">Research digest</h2>
@@ -445,6 +383,68 @@
             <li><b>Summarize</b> them with a language model.</li>
             <li><b>Email</b> the digest.</li>
           </ol>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="work" id="robot-repair" data-short="robot learning" data-kind="research" data-shade="2" data-w="7 13 6 5" data-demo="repair" aria-labelledby="robot-repair-h">
+    <div class="in">
+      <div class="txt">
+        <h2 id="robot-repair-h">Robot repair</h2>
+        <p class="lead">A probe can tell when a robot policy is going wrong (AUROC 0.88 to 0.92). Fixing it is harder: none of the eight repair methods a real robot could run clearly beat a random edit of the same size.</p>
+        <p class="stack">PyTorch, DINOv2, world models, MuJoCo</p>
+        <p class="row">
+          <a class="btn on" target="_blank" rel="noopener" href="https://github.com/MERC13/failure-detection-WM">Code and full log</a>
+        </p>
+      </div>
+      <div class="show">
+        <h3>Can a smart fix beat a random one?</h3>
+        <div class="demo">
+          <p class="big">0 of 8</p>
+          <p class="line">repair methods beat a random edit</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="work" id="vision" data-short="5 projects" data-kind="research" data-shade="1" data-w="7 10 2 5" data-demo="plates" data-full="Five projects, from glass plates to flow matching" aria-labelledby="vision-h">
+    <div class="in">
+      <div class="txt">
+        <h2 id="vision-h">Computer vision</h2>
+        <p class="lead">Five projects from CS 180 at Berkeley: a dolly zoom, aligning color plates, hybrid images and blending, stitching panoramas, and flow models, including one I trained to draw digits from noise.</p>
+        <p class="stack">Python, NumPy, OpenCV, PyTorch</p>
+        <p class="row">
+          <a class="btn on" target="_blank" rel="noopener" href="https://merc13.github.io/cs180/">See all five</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://github.com/MERC13/cs180">Code</a>
+        </p>
+      </div>
+      <div class="show">
+        <h3>Line up a color photo from 1911</h3>
+        <div class="demo">
+          <p class="big">5 projects</p>
+          <p class="line">from 1911 glass plates to flow matching</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="work" id="conjecture-check" data-short="testing AI agents" data-kind="agents" data-shade="0" data-w="7 7 9 8" data-demo="claim" aria-labelledby="conjecture-check-h">
+    <div class="in">
+      <div class="txt">
+        <h2 id="conjecture-check-h">Conjecture Check</h2>
+        <p class="lead">When an AI agent says nobody has published an idea, can you believe it? I gave Claude agents claims with known answers and scored their searches. They found 14 of 15 published claims and wrongly matched none of the 10 altered ones.</p>
+        <p class="stack">Python, Claude agents, Next.js</p>
+        <p class="row">
+          <a class="btn on" target="_blank" rel="noopener" href="https://conjecture-check.vercel.app">Play the full version</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://github.com/MERC13/conjecture-check-public">Code</a>
+        </p>
+      </div>
+      <div class="show">
+        <h3>Has this been published?</h3>
+        <div class="demo">
+          <p class="big">14 of 15</p>
+          <p class="line">published claims found by AI agents in a blinded test</p>
         </div>
       </div>
     </div>
