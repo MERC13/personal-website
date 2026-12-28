@@ -82,11 +82,12 @@ i { font: 10pt "Times New Roman", "Liberation Serif", serif; }
 </ul>
 
 <h2>Highlighted Projects</h2>
-<p class="row"><span>Lecture Assistant (w/ Ben Hung and Lucas Zheng)</span><span>June 2026</span></p>
-<p class="stack">Python (asyncio, sentence-transformers), WebSockets, Redis, Deepgram, Claude API, Arize</p>
+<p class="row"><span>Job-Search Agent</span><span>Dec. 2026</span></p>
+<p class="stack">Python, Claude API, PostgreSQL (Supabase), TypeScript (Next.js, React), GitHub Actions</p>
 <ul>
-  <li>Wrote the real-time pipeline that follows a live lecture transcript and runs three Claude agents to quiz the student</li>
-  <li>Added semantic search (RAG) in Redis so questions do not repeat; every LLM call is traced in Arize for monitoring</li>
+  <li>Built a Python and PostgreSQL pipeline on GitHub Actions that checks <b>500</b> job boards and <b>24,000</b> postings daily</li>
+  <li>Screened postings with rules that cut <b>86%</b> before any LLM call, then Claude with JSON-schema outputs, leaving 600</li>
+  <li>Estimated with capture-recapture that the first 112 boards missed <b>~80%</b> of relevant jobs, then grew coverage <b>4x</b></li>
 </ul>
 <p class="row"><span>Automated Research Digest</span><span>Sept. 2025</span></p>
 <p class="stack">Python, Docker, AWS (ECS, EventBridge, CloudWatch), Pinecone, Ollama</p>
