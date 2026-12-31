@@ -302,8 +302,11 @@
     <div class="in">
       <div class="txt">
         <h2 id="llm-server-h">LLM server</h2>
-        <p class="lead">A C++ server that runs a language model on a laptop’s processor, with the model’s math written from scratch. It’s built for many AI agents that start with the same long prompt, which it reads once and shares. With 16 agents it writes more tokens per second than llama.cpp; for one user, llama.cpp is faster. I made the design decisions and set the checks, and Claude wrote the code.</p>
+        <p class="lead">A C++ server that runs a language model on a laptop’s processor, with the model’s math written from scratch. It’s built for many AI agents that start with the same long prompt, which it reads once and shares. With 16 agents it writes more tokens per second than llama.cpp; for one user, llama.cpp is faster.</p>
         <p class="stack">C++20, AVX-512, CMake, Python, Qwen2.5</p>
+        <p class="row">
+          <a class="btn on" target="_blank" rel="noopener" href="https://github.com/MERC13/llm-server-cpp">Code and results</a>
+        </p>
       </div>
       <div class="show">
         <h3>16 agents ask at once. How long do they wait?</h3>
