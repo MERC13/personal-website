@@ -14,7 +14,7 @@
 <meta property="og:title" content="Jonah Cha">
 <meta property="og:description" content="I build ML systems and test whether they really work. EECS at UC Berkeley, looking for Summer 2027 internships.">
 <meta property="og:url" content="https://merc13.github.io/personal-website/">
-<meta property="og:image" content="https://merc13.github.io/personal-website/assets/img/og.png?v=20261231">
+<meta property="og:image" content="https://merc13.github.io/personal-website/assets/img/og.png?v=20261231b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A map of Jonah Cha’s projects, one colored cell each">
@@ -27,9 +27,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Before the stylesheet, so a ?view=map link never flashes the list first. -->
 <script>if (new URLSearchParams(location.search).get("view") === "map") document.documentElement.classList.add("map")</script>
-<link rel="stylesheet" href="assets/style.css?v=20261231">
-<script defer src="assets/data.js?v=20261231"></script>
-<script defer src="assets/demos.js?v=20261231"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261231b">
+<script defer src="assets/data.js?v=20261231b"></script>
+<script defer src="assets/demos.js?v=20261231b"></script>
 <script defer src="assets/map.js?v=20261224" onerror="document.documentElement.classList.remove('map')"></script>
 
 <script type="application/ld+json">
@@ -293,6 +293,26 @@
         <div class="demo">
           <p class="big">100,000+</p>
           <p class="line">user entries on a national web platform</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="work" id="llm-server" data-short="C++ inference" data-kind="software" data-shade="0" data-w="9 12 11 15" data-demo="share" data-full="A C++ server that answers 16 AI agents at once" aria-labelledby="llm-server-h">
+    <div class="in">
+      <div class="txt">
+        <h2 id="llm-server-h">LLM server</h2>
+        <p class="lead">A C++ server that runs a language model on a laptop’s processor, with the model’s math written from scratch. It’s built for many AI agents that start with the same long prompt, which it reads once and shares. With 16 agents it writes more tokens per second than llama.cpp; for one user, llama.cpp is faster.</p>
+        <p class="stack">C++20, AVX-512, CMake, Python, Qwen2.5</p>
+        <p class="row">
+          <a class="btn on" target="_blank" rel="noopener" href="https://github.com/MERC13/llm-server-cpp">Code and results</a>
+        </p>
+      </div>
+      <div class="show">
+        <h3>16 agents ask at once. How long do they wait?</h3>
+        <div class="demo">
+          <p class="big">1.1 s</p>
+          <p class="line">for the last of 16 agents to get its first token, down from 17.6</p>
         </div>
       </div>
     </div>

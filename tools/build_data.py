@@ -26,11 +26,14 @@ repair = [
     for row in load("cae_forest.json")["rows"]
 ]
 proof = load("proof_map.json")
+server = load("llm_server.json")
 site = {
     "muon": curves["muon"],
     "adamw": curves["adamw"],
     "repair": repair,
     "claims": load("claims.json")["claims"],
+    # seconds until each agent's first token, and the megabytes their prompts take, without sharing and with it
+    "share": [[server[k]["waits"], server[k]["memory_mb"]] for k in ("off", "on")],
     "proof": {
         "files": proof["files"],
         "lines": proof["lines"],

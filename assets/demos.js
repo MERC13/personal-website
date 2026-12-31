@@ -279,6 +279,20 @@ function align(plate, blue, w, h) {
   return path;
 }
 
+// LLM server: how long each of 16 agents waits for its first token, with the server's sharing switched off and on
+function share(el) {
+  const LAST = 18, last = D.share.map(([waits]) => waits[waits.length - 1].toFixed(1));
+  const SAY = [`The same 1,000 tokens of instructions are read again for every agent. The last agent waits ${last[0]} seconds, and the 16 prompts take ${D.share[0][1]} MB.`,
+    `The instructions are read once and the other 15 agents reuse them. The last agent waits ${last[1]} seconds, and the 16 prompts take ${D.share[1][1]} MB.`];
+  el.innerHTML = `<label class="sw"><input type="checkbox"><span></span>Share the instructions they have in common</label>
+    <div class="waits" role="img" aria-label="A bar for each agent’s wait, from 0 to ${LAST} seconds">${[0, 5, 10, 15].map((s) => `<b style="left:${s / LAST * 100}%">${s} s</b>`).join("")}${"<i></i>".repeat(16)}</div>
+    <p class="say" role="status"></p><p class="note">Each bar is one agent’s wait for its first token. Real times from one run on a laptop with a 16‑core Ryzen 9.</p>`;
+  const box = $("input", el), bars = $$(".waits i", el), say = $(".say", el);
+  const update = () => { const k = +box.checked; bars.forEach((b, i) => { b.style.width = D.share[k][0][i] / LAST * 100 + "%"; }); say.textContent = SAY[k]; };
+  box.onchange = update;
+  update();
+}
+
 // job-ledger: two searches, and what their overlap says about the jobs neither one found.
 // The arithmetic is the agent's own (Chapman's estimator, and no estimate below 7 in common).
 // Counts from job-ledger's receipt for its run of December 26, 2026, and its own sum (src/job_ledger/public_list/estimate.py).
@@ -331,5 +345,5 @@ function steps(el) {
   };
 }
 
-window.Demos = { claim, wipe, race, repair, proof, brain, lecture, plates, missed, steps };
+window.Demos = { claim, wipe, race, repair, proof, share, brain, lecture, plates, missed, steps };
 })();
