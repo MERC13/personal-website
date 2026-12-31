@@ -123,6 +123,41 @@ function repair(el) {
   update();
 }
 
+// Proof map: the repository's top-level folders, sized by lines, and how much of each one a theorem draws on
+function proof(el) {
+  const P = D.proof, wide = el.clientWidth > 520, H = wide ? 56 : 105, px = el.clientWidth / 100, boxes = [];
+  // cuts the folders into two groups of about the same size, across the longer side, until each has its own box
+  (function cut(list, x, y, w, h) {
+    if (list.length < 2) { boxes.push([list[0], x, y, w, h]); return; }
+    const sum = (a) => a.reduce((s, i) => s + P.folders[i][1], 0), all = sum(list);
+    let k = 1;
+    while (k < list.length - 1 && sum(list.slice(0, k)) < all * .4) k++;
+    const a = list.slice(0, k), b = list.slice(k), p = sum(a) / all;
+    if (w > h) { cut(a, x, y, w * p, h); cut(b, x + w * p, y, w * (1 - p), h); } else { cut(a, x, y, w, h * p); cut(b, x, y + h * p, w, h * (1 - p)); }
+  })(P.folders.map((_, i) => i), 0, 0, 100, H);
+  // a name shows only where it fits, on one line or with a word on each
+  const name = (i, w, h) => {
+    const text = P.folders[i][0], words = text.split(" "), rows = text.length * 8.4 + 18 < w ? 1 : words.length;
+    return Math.max(...words.map((s) => s.length)) * 8.4 + 18 < w && rows * 18 + 12 < h ? `<b>${rows > 1 ? words.join("<br>") : text}</b>` : "";
+  };
+  el.innerHTML = `<div class="row pick" role="group" aria-label="Theorem">${P.theorems.map((t) => `<button class="btn" type="button">${t.label}</button>`).join("")}</div>
+    <div class="tiles" style="aspect-ratio:100/${H}" role="img" aria-label="The proof’s ${P.folders.length} folders, sized by their lines. The share the chosen theorem needs is blue.">${boxes.map(([i, x, y, w, h]) => {
+      const b = name(i, w * px, h * px);
+      return `<div data-i="${i}" title="${P.folders[i][0]}" style="left:${x}%;top:${y / H * 100}%;width:${w}%;height:${h / H * 100}%">${b}<i>${b}</i></div>`;
+    }).join("")}</div>
+    <p class="say" role="status"></p><p class="note">Each box is a folder, sized by its lines. Blue is an estimate, from the names each proof cites.</p>`;
+  const buttons = $$("button", el), tiles = $$(".tiles div", el), say = $(".say", el);
+  const percent = (n) => { const p = n / P.lines * 100; return (p < 1 ? p.toFixed(2) : Math.round(p)) + "%"; };
+  function set(k) {
+    const t = P.theorems[k];
+    press(buttons, k);
+    tiles.forEach((d) => d.style.setProperty("--s", t.share[d.dataset.i] * 100 + "%"));
+    say.textContent = `${num(t.files)} of ${num(P.files)} files, or ${percent(t.lines)} of the lines. It can’t need more than ${percent(t.bound)}.`;
+  }
+  buttons.forEach((b, i) => b.onclick = () => set(i));
+  set(0);
+}
+
 // Brain decoder: 897 images, and how many first guesses are right
 function brain(el, seen) {
   el.innerHTML = `<div class="dots" aria-hidden="true">${"<i></i>".repeat(897)}</div><div class="row" role="group" aria-label="Who is guessing"><button class="btn" type="button">The decoder</button><button class="btn" type="button">Chance</button></div><p class="say" role="status"></p>`;
@@ -296,5 +331,5 @@ function steps(el) {
   };
 }
 
-window.Demos = { claim, wipe, race, repair, brain, lecture, plates, missed, steps };
+window.Demos = { claim, wipe, race, repair, proof, brain, lecture, plates, missed, steps };
 })();

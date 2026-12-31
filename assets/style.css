@@ -111,6 +111,10 @@ html:not(.map) #cells,html:not(.map) .nav{display:none}
 .sw span::after{content:"";position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .2s}
 .sw input:checked+span{background:var(--pop)}.sw input:checked+span::after{transform:translateX(22px);background:#15122b}.sw input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
 .dots{display:grid;grid-template-columns:repeat(39,1fr);gap:3px}.dots i{aspect-ratio:1;border-radius:2px;background:var(--soft);transition:background .25s}.dots .hit{background:var(--pop)}
+.pick{margin:0 0 16px}.tiles+.say{min-height:1.5em}
+.tiles{position:relative}.tiles div{position:absolute;overflow:hidden;background:var(--soft);border:1.5px solid var(--field);border-radius:5px}
+.tiles b{position:absolute;left:8px;top:6px;font-size:15px;line-height:1.2;white-space:nowrap}
+.tiles i{position:absolute;inset:0;background:var(--pop);color:#fff;font-style:normal;clip-path:inset(0 calc(100% - var(--s,0%)) 0 0);transition:clip-path .5s cubic-bezier(.6,0,.15,1)}
 .wait{visibility:hidden}.script{font-size:18px}.script p{margin:0 0 6px;max-width:34em}
 .quiz{--i:var(--ink);background:var(--ink);color:var(--field);border-radius:10px;padding:18px 20px;margin-top:14px}
 .quiz .out{min-height:1.5em}.quiz .btn{border-color:var(--field);color:var(--field)}.quiz .btn.on,.quiz .btn:hover:not(:disabled){background:var(--field);color:var(--i)}

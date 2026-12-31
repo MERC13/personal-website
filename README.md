@@ -4,7 +4,7 @@ Source for [merc13.github.io/personal-website](https://merc13.github.io/personal
 each project has something to try. Say what you're hiring for and the most relevant work moves to the top. "See the map"
 shows the same projects as cells that resize to match.
 
-[![The map: thirteen colored cells, one per project, around Jonah Cha's photo](assets/img/og.png)](https://merc13.github.io/personal-website/)
+[![The map: fourteen colored cells, one per project, around Jonah Cha's photo](assets/img/og.png)](https://merc13.github.io/personal-website/)
 
 No framework, build step or dependency: GitHub Pages serves these files as they are.
 

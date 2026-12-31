@@ -25,11 +25,28 @@ repair = [
     }
     for row in load("cae_forest.json")["rows"]
 ]
+proof = load("proof_map.json")
 site = {
     "muon": curves["muon"],
     "adamw": curves["adamw"],
     "repair": repair,
     "claims": load("claims.json")["claims"],
+    "proof": {
+        "files": proof["files"],
+        "lines": proof["lines"],
+        "folders": [[f["name"], f["lines"]] for f in proof["folders"]],
+        # "share" is the part of each folder's lines that the theorem draws on, from 0 to 1
+        "theorems": [
+            {
+                "label": t["label"],
+                "files": t["files"],
+                "lines": t["lines"],
+                "bound": t["bound_lines"],
+                "share": [round(n / f["lines"], 3) for n, f in zip(t["folder_lines"], proof["folders"])],
+            }
+            for t in proof["theorems"]
+        ],
+    },
 }
 
 out = (
@@ -37,4 +54,4 @@ out = (
     "window.SITE_DATA = " + json.dumps(site, ensure_ascii=False, separators=(",", ":")) + ";\n"
 )
 (ROOT / "assets" / "data.js").write_text(out, encoding="utf-8", newline="\n")
-print(f"assets/data.js: {len(out):,} characters, {len(repair)} repair setups, {len(site['claims'])} claims")
+print(f"assets/data.js: {len(out):,} characters, {len(repair)} repair setups, {len(site['claims'])} claims, {len(proof['theorems'])} theorems")
