@@ -14,7 +14,7 @@
 <meta property="og:title" content="Jonah Cha">
 <meta property="og:description" content="I build ML systems and test whether they really work. EECS at UC Berkeley, looking for Summer 2027 internships.">
 <meta property="og:url" content="https://merc13.github.io/personal-website/">
-<meta property="og:image" content="https://merc13.github.io/personal-website/assets/img/og.png?v=20261227">
+<meta property="og:image" content="https://merc13.github.io/personal-website/assets/img/og.png?v=20261231">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A map of Jonah Cha’s projects, one colored cell each">
@@ -27,9 +27,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Before the stylesheet, so a ?view=map link never flashes the list first. -->
 <script>if (new URLSearchParams(location.search).get("view") === "map") document.documentElement.classList.add("map")</script>
-<link rel="stylesheet" href="assets/style.css?v=20261224">
-<script defer src="assets/data.js?v=20261223"></script>
-<script defer src="assets/demos.js?v=20261226"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261231">
+<script defer src="assets/data.js?v=20261231"></script>
+<script defer src="assets/demos.js?v=20261231"></script>
 <script defer src="assets/map.js?v=20261224" onerror="document.documentElement.classList.remove('map')"></script>
 
 <script type="application/ld+json">
@@ -40,7 +40,7 @@
       "@type": "ProfilePage",
       "@id": "https://merc13.github.io/personal-website/#page",
       "url": "https://merc13.github.io/personal-website/",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-31",
       "mainEntity": { "@id": "https://merc13.github.io/personal-website/#person" }
     },
     {
@@ -404,6 +404,27 @@
         <div class="demo">
           <p class="big">0 of 8</p>
           <p class="line">repair methods beat a random edit</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="work" id="proof-map" data-short="map of a proof" data-kind="software" data-shade="2" data-w="7 5 4 12" data-demo="proof" data-full="What each theorem needs from 18 million lines of proof" aria-labelledby="proof-map-h">
+    <div class="in">
+      <div class="txt">
+        <h2 id="proof-map-h">Proof map</h2>
+        <p class="lead">In December 2026, someone anonymously released 18 million lines of Lean code that claim to prove the Riemann hypothesis and other famous conjectures. I mapped every file, so you can see which ones each theorem needs. Mathematicians haven’t reviewed the proofs.</p>
+        <p class="stack">Python, TypeScript, Canvas, Vite</p>
+        <p class="row">
+          <a class="btn on" target="_blank" rel="noopener" href="https://merc13.github.io/proof-map/">Open the full map</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://github.com/MERC13/proof-map">Code</a>
+        </p>
+      </div>
+      <div class="show">
+        <h3>How much of the proof does each theorem need?</h3>
+        <div class="demo">
+          <p class="big">18M lines</p>
+          <p class="line">of claimed proofs, mapped by what each theorem needs</p>
         </div>
       </div>
     </div>

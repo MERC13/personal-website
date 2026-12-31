@@ -1,0 +1,103 @@
+{
+ "about": "How much of each top-level folder of constantterm/gln three theorems draw on. The totals per theorem equal the ones proof-map publishes.",
+ "source": {
+  "repo": "https://github.com/MERC13/proof-map",
+  "commit": "11f6e3b9cf133e91d8ceead68b9d131f0a7a5380",
+  "path": "site/public/data",
+  "note": "gln is Apache 2.0, read at commit 9924a35. Line counts only; no Lean code."
+ },
+ "files": 129497,
+ "lines": 18202147,
+ "folders": [
+  {
+   "name": "Anabelian geometry",
+   "lines": 4203762
+  },
+  {
+   "name": "Gaussian model",
+   "lines": 3434429
+  },
+  {
+   "name": "Artin conjecture",
+   "lines": 2794446
+  },
+  {
+   "name": "Functoriality",
+   "lines": 2548482
+  },
+  {
+   "name": "Reciprocity",
+   "lines": 1675239
+  },
+  {
+   "name": "Algebraic geometry",
+   "lines": 1018298
+  },
+  {
+   "name": "ABC conjecture",
+   "lines": 689004
+  },
+  {
+   "name": "Automorphic forms",
+   "lines": 666753
+  },
+  {
+   "name": "Abelian varieties",
+   "lines": 380710
+  },
+  {
+   "name": "Results",
+   "lines": 194511
+  },
+  {
+   "name": "Motives",
+   "lines": 175871
+  },
+  {
+   "name": "Zilber–Pink",
+   "lines": 171688
+  },
+  {
+   "name": "For Mathlib",
+   "lines": 104878
+  },
+  {
+   "name": "P-curvature",
+   "lines": 71056
+  },
+  {
+   "name": "Loose files",
+   "lines": 37779
+  },
+  {
+   "name": "P-adic Hodge theory",
+   "lines": 35241
+  }
+ ],
+ "theorems": [
+  {
+   "id": "riemann",
+   "label": "Riemann hypothesis",
+   "files": 587,
+   "lines": 82222,
+   "bound_lines": 89110,
+   "folder_lines": [0, 82222, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+   "id": "grand-riemann",
+   "label": "Grand Riemann",
+   "files": 73611,
+   "lines": 12163143,
+   "bound_lines": 17966890,
+   "folder_lines": [0, 3239220, 2794446, 2548482, 1672874, 1013911, 203, 634891, 5255, 108729, 5637, 0, 104254, 0, 0, 35241]
+  },
+  {
+   "id": "section-conjecture-theorem",
+   "label": "Section conjecture",
+   "files": 125263,
+   "lines": 17582908,
+   "bound_lines": 17966890,
+   "folder_lines": [4203486, 3239192, 2794446, 2548482, 1670912, 860737, 689004, 634319, 380710, 75337, 174476, 171688, 104878, 0, 0, 35241]
+  }
+ ]
+}
