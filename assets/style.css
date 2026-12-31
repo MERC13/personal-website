@@ -115,6 +115,9 @@ html:not(.map) #cells,html:not(.map) .nav{display:none}
 .tiles{position:relative}.tiles div{position:absolute;overflow:hidden;background:var(--soft);border:1.5px solid var(--field);border-radius:5px}
 .tiles b{position:absolute;left:8px;top:6px;font-size:15px;line-height:1.2;white-space:nowrap}
 .tiles i{position:absolute;inset:0;background:var(--pop);color:#fff;font-style:normal;clip-path:inset(0 calc(100% - var(--s,0%)) 0 0);transition:clip-path .5s cubic-bezier(.6,0,.15,1)}
+.waits{position:relative;margin-top:12px;padding:4px 0 30px}
+.waits b{position:absolute;top:0;bottom:0;border-left:2px solid var(--soft);padding-left:6px;display:flex;align-items:flex-end;font-weight:400;font-size:14px}
+.waits i{display:block;position:relative;height:11px;margin-bottom:4px;border-radius:3px;background:var(--pop);transition:width .7s cubic-bezier(.6,0,.15,1)}
 .wait{visibility:hidden}.script{font-size:18px}.script p{margin:0 0 6px;max-width:34em}
 .quiz{--i:var(--ink);background:var(--ink);color:var(--field);border-radius:10px;padding:18px 20px;margin-top:14px}
 .quiz .out{min-height:1.5em}.quiz .btn{border-color:var(--field);color:var(--field)}.quiz .btn.on,.quiz .btn:hover:not(:disabled){background:var(--field);color:var(--i)}

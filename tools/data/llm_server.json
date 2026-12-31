@@ -1,0 +1,17 @@
+{
+ "about": "When each of 16 agents that send the same 1,000 tokens of instructions at once gets its first token, in seconds, with the server's sharing off and on. The run shown is the one with the median last agent, of five.",
+ "source": {
+  "repo": "llm-server-cpp (private)",
+  "commit": "5ce9454ef7de2a9c0c345af6f48a316852802b79",
+  "path": "results/2026-12-29-0528-load-5ce9454.json",
+  "note": "8-bit weights, Ryzen 9 7940HX. Memory is what the 16 prompts add, from the run with long answers."
+ },
+ "off": {
+  "waits": [0.7749, 1.5877, 2.3898, 3.3193, 4.2482, 5.272, 6.4226, 7.4903, 8.7068, 9.9259, 11.1684, 12.4263, 13.8098, 15.0388, 16.3439, 17.5642],
+  "memory_mb": 453
+ },
+ "on": {
+  "waits": [0.6875, 0.77, 0.7711, 0.7716, 0.8569, 0.857, 0.8573, 0.9366, 0.9373, 0.9374, 1.0232, 1.0242, 1.1104, 1.1116, 1.112, 1.1495],
+  "memory_mb": 42
+ }
+}
